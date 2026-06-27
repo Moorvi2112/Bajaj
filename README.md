@@ -1,42 +1,103 @@
-# BFHL - Chitkara Challenge
+# BFHL Challenge
 
-Run locally:
+This repository implements a complete Node.js solution for the Chitkara Full Stack Engineering Challenge.
 
-```bash
+The app serves a single-page frontend and a REST API at `/bfhl` that accepts hierarchical edge data, validates inputs, detects cycles, and returns structured tree insights.
+
+## Features
+
+- `POST /bfhl` accepts JSON input with `data: ["A->B", ...]`
+- Validates edge format and records invalid entries
+- Detects duplicate edges and multi-parent rules
+- Constructs tree hierarchies for valid data
+- Detects cycles and returns `has_cycle` when needed
+- Returns summary data including total trees, total cycles, and the largest tree root
+- Frontend with a user-friendly form, response cards, and visual tree display
+
+## Local Setup
+
+1. Install dependencies:
+
+```powershell
+cd "c:\Users\Jindal's\OneDrive\Desktop\Bajaj2"
 npm install
-# copy .env.example to .env and set your identity values
+```
+
+2. Create a `.env` file from `.env.example` and set your values.
+
+3. Start the app:
+
+```powershell
 npm start
 ```
 
-Open http://localhost:3000
+4. Open the app in your browser:
 
-API: `POST /bfhl` expects JSON `{ "data": ["A->B",...] }` and returns the response schema described in the challenge.
+```text
+http://localhost:3000
+```
 
-Environment variables (see `.env.example`):
+## Environment Variables
 
-- `USER_ID` (format: fullname_ddmmyyyy)
-- `EMAIL_ID`
-- `COLLEGE_ROLL`
-- `PORT` (optional)
+Create `.env` with:
 
-Example curl request:
+```env
+USER_ID=moorvigarg_21122005
+EMAIL_ID=moorvi.garg@college.edu
+COLLEGE_ROLL=2310990659
+PORT=3000
+```
+
+The server will use these values in the API response.
+
+## API Usage
+
+Send a JSON POST request to `/bfhl`:
 
 ```bash
 curl -X POST http://localhost:3000/bfhl \
-	-H 'Content-Type: application/json' \
-	-d '{"data":["A->B","A->C","B->D","C->E","E->F","X->Y","Y->Z","Z->X","P->Q","Q->R","G->H","G->H","G->I","hello","1->2","A->"]}'
+  -H 'Content-Type: application/json' \
+  -d '{"data":["A->B","A->C","B->D"]}'
 ```
 
-Deployment notes (quick):
+### Example Request Body
 
-- Recommended: Render or Railway. The app is a single Node.js web service that serves the frontend from `/public` and exposes `/bfhl`.
-- On Render: create a new Web Service, connect your GitHub repo, set `npm install` as the build step (Render runs `npm start`), and set environment variables in Render's dashboard using values from `.env.example`.
-- Ensure CORS is allowed (already enabled in this server).
+```json
+{
+  "data": ["A->B", "A->C", "B->D"]
+}
+```
 
-Submission checklist:
+### Response Format
 
-- Hosted API base URL (evaluator will call `<your-url>/bfhl`).
-- Hosted frontend URL (same as API base if you host the service). 
-- Public GitHub repository URL.
+The response includes:
 
-For any changes, update the repo and redeploy.
+- `user_id`
+- `email_id`
+- `college_roll_number`
+- `hierarchies`
+- `invalid_entries`
+- `duplicate_edges`
+- `summary`
+
+## Deployment
+
+This app can be deployed as a simple Node.js web service.
+
+Recommended hosts:
+
+- Render
+- Railway
+- Heroku
+
+Important deployment notes:
+
+- Configure `npm install` and `npm start`
+- Set environment variables in the host dashboard
+- The evaluator should call `<your-base-url>/bfhl`
+
+## Notes
+
+- CORS is enabled so the frontend can call the API from the same or different origin.
+- The frontend is served from the `public` folder and uses the API directly.
+- Use the hosted base URL for both frontend and backend in the submission form.
